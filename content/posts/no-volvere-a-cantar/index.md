@@ -18,6 +18,10 @@ En la entrevista con el director de la Casa de Cultura, Adolfo Aguirre Fentanes,
 
 ## Un médico que daba clases a las seis de la mañana
 
+<div style="text-align:center; margin:28px 0;">
+<img src="retrato.webp" alt="Retrato en sepia de un hombre mayor con anteojos de armazón grueso y camisa clara" width="597" height="797" style="display:block; width:280px; max-width:100%; height:auto; margin:0 auto; border-radius:6px;">
+</div>
+
 Casi todo lo que sé de Don Paco viene de ese libro. *Morena. Versos* se imprimió en Tuxtepec en noviembre de 2011: **500 ejemplares**, uno por cada once habitantes del municipio. Tiene 152 páginas numeradas y las primeras 59 no son suyas. Son prólogos, semblanzas y poemas de homenaje de gente que lo conoció. Sus versos empiezan en la página 60.
 
 Esas 59 páginas cuentan esto. Nació en Otatitlán el 19 de octubre de 1899, el primero de catorce hijos. Hizo la primaria en el pueblo y la secundaria y la preparatoria en Orizaba. Aprendió medicina por su cuenta y la ejerció donde el paludismo, la tifoidea y la tuberculosis eran endémicos y la única vía de comunicación era el río.

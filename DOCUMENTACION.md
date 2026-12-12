@@ -182,6 +182,12 @@ Para centrar una imagen:
 </div>
 ```
 
+Si la imagen es más angosta que la columna (un retrato, por ejemplo), agrega `display:block; margin:0 auto;` y un ancho al estilo de la imagen; sin eso queda pegada a la izquierda:
+
+```html
+<img src="retrato.webp" alt="Descripción" style="display:block; width:280px; max-width:100%; height:auto; margin:0 auto; border-radius:6px;">
+```
+
 ### Gráficas SVG inline
 
 Para incrustar una gráfica directamente en el post (sin imagen externa), usa un bloque `<div>` con SVG. El `markup.toml` tiene `unsafe = true` activado para que funcione.
@@ -290,7 +296,7 @@ git submodule update --remote themes/blowfish
 | El Apagón Silencioso (vitaminas D y B12) | `content/posts/consecuencias-deficiencia-vitamina-d-b12.md` | Archivo único |
 | La trampa del colateral | `content/posts/trampa-del-colateral.md` | Archivo único con SVGs inline |
 | Santiago Ixmatlahuacan: diagnóstico municipal | `content/posts/ixmatlahuacan-radiografia/index.md` | Page bundle con 7 imágenes PNG |
-| No volveré a cantar (tres poemas de Paco Aguirre Beltrán) | `content/posts/no-volvere-a-cantar.md` | Archivo único con bloques `poema` |
+| No volveré a cantar (tres poemas de Paco Aguirre Beltrán) | `content/posts/no-volvere-a-cantar/index.md` | Page bundle con 1 foto y bloques `poema` |
 
 ---
 
