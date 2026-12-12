@@ -210,7 +210,7 @@ Primer verso de la segunda estrofa
 ```
 ````
 
-Si un verso no cabe en la pantalla de un teléfono, su continuación queda con sangría para que no parezca un verso nuevo.
+En teléfono, la letra del poema se reduce lo necesario para que su verso más largo quepa en un renglón (mínimo 11px). Si aun así un verso no cabe, su continuación queda con sangría para que no parezca un verso nuevo.
 
 El bloque lo dibuja `layouts/_default/_markup/render-codeblock-poema.html`.
 

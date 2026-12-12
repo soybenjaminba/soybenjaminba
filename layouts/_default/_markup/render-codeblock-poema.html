@@ -1,13 +1,39 @@
 {{- /*
   Bloque para poemas: ```poema ... ```
   Cada renglón es un verso y un renglón en blanco separa estrofas.
-  Si un verso no cabe en la pantalla (en un teléfono), su continuación queda con sangría
-  para que no parezca un verso nuevo. El <br> de cada verso conserva los renglones donde
-  no se aplican estilos (modo lectura, lectores de RSS).
+
+  En pantallas angostas (teléfono) la letra del poema se reduce lo necesario para que su
+  verso más largo quepa en un renglón, hasta un mínimo de 11px. El ancho de cada verso se
+  estima sumando el ancho típico de sus letras en una fuente sin serifas (en em) y se le
+  agrega 6 % de margen. Si aun así un verso no cabe (pantalla muy angosta), su continuación
+  queda con sangría para que no parezca un verso nuevo.
+
+  El <br> de cada verso conserva los renglones donde no se aplican estilos (modo lectura,
+  lectores de RSS). Cada propiedad con "cqw" va precedida de una equivalente para navegadores
+  que no conocen esa unidad; los 48px son el margen lateral de la página en teléfono.
 */ -}}
 {{- $texto := replaceRE `\r\n?` "\n" .Inner -}}
 {{- $texto = replaceRE `\n([ \t]*\n)+` "\n\n" (trim $texto "\n") -}}
-<div class="poema" style="margin:28px 0 28px 1.5em; line-height:1.7;">
+
+{{- /* Ancho estimado, en em, del verso más largo. */ -}}
+{{- $ancho := 1.0 -}}
+{{- range split $texto "\n" -}}
+  {{- $v := strings.TrimRight " \t" . -}}
+  {{- $a := len (findRE `[ijl'’]` $v) -}}
+  {{- $b := len (findRE `[ ftIí.,;:!]` $v) -}}
+  {{- $c := len (findRE `[r()¡"-]` $v) -}}
+  {{- $d := len (findRE `[cksvxyzJ]` $v) -}}
+  {{- $e := len (findRE `[A-HK-LN-VX-ZÁÉÓÚÑ¿w]` $v) -}}
+  {{- $f := len (findRE `[mMW…—]` $v) -}}
+  {{- $resto := sub (strings.RuneCount $v) (add (add (add $a $b) (add $c $d)) (add $e $f)) -}}
+  {{- $este := add (add (add (mul $a 0.222) (mul $b 0.278)) (add (mul $c 0.333) (mul $d 0.5))) (add (add (mul $e 0.7) (mul $f 0.9)) (mul $resto 0.556)) -}}
+  {{- if gt $este $ancho }}{{ $ancho = $este }}{{ end -}}
+{{- end -}}
+{{- $divisor := printf "%.2f" (mul $ancho 1.06) -}}
+{{- $estilo := printf "margin-left:1.5em; margin-left:min(1.5em, 4vw); margin-left:min(1.5em, 4cqw); line-height:1.7; font-size:clamp(11px, calc((100vw - 48px) * 0.96 / %s), 1em); font-size:clamp(11px, calc(96cqw / %s), 1em);" $divisor $divisor -}}
+
+<div class="poema-caja" style="container-type:inline-size; margin:28px 0;">
+<div class="poema" style="{{ $estilo | safeCSS }}">
 {{- range $i, $estrofa := split $texto "\n\n" }}
 <p class="estrofa" style="margin:{{ if $i }}1.7em{{ else }}0{{ end }} 0 0 0;">
 {{- range split $estrofa "\n" }}
@@ -15,4 +41,5 @@
 {{- end }}
 </p>
 {{- end }}
+</div>
 </div>
