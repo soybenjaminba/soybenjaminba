@@ -197,6 +197,23 @@ Para incrustar una gráfica directamente en el post (sin imagen externa), usa un
 
 > Importante: siempre agrega `background:#ffffff` al SVG para que se vea bien en modo oscuro.
 
+### Poemas y versos
+
+Para que cada verso quede en su renglón y las estrofas separadas, pega el poema dentro de un bloque `poema`. Un renglón en blanco separa estrofas.
+
+````markdown
+```poema
+Primer verso de la primera estrofa
+segundo verso
+
+Primer verso de la segunda estrofa
+```
+````
+
+Si un verso no cabe en la pantalla de un teléfono, su continuación queda con sangría para que no parezca un verso nuevo.
+
+El bloque lo dibuja `layouts/_default/_markup/render-codeblock-poema.html`.
+
 ---
 
 ## Deploy: publicar cambios
@@ -273,7 +290,8 @@ git submodule update --remote themes/blowfish
 | El Apagón Silencioso (vitaminas D y B12) | `content/posts/consecuencias-deficiencia-vitamina-d-b12.md` | Archivo único |
 | La trampa del colateral | `content/posts/trampa-del-colateral.md` | Archivo único con SVGs inline |
 | Santiago Ixmatlahuacan: diagnóstico municipal | `content/posts/ixmatlahuacan-radiografia/index.md` | Page bundle con 7 imágenes PNG |
+| No volveré a cantar (tres poemas de Paco Aguirre Beltrán) | `content/posts/no-volvere-a-cantar.md` | Archivo único con bloques `poema` |
 
 ---
 
-*Última actualización: mayo 2026*
+*Última actualización: diciembre 2026*
