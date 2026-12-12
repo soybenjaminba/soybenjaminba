@@ -1,0 +1,18 @@
+{{- /*
+  Bloque para poemas: ```poema ... ```
+  Cada renglón es un verso y un renglón en blanco separa estrofas.
+  Si un verso no cabe en la pantalla (en un teléfono), su continuación queda con sangría
+  para que no parezca un verso nuevo. El <br> de cada verso conserva los renglones donde
+  no se aplican estilos (modo lectura, lectores de RSS).
+*/ -}}
+{{- $texto := replaceRE `\r\n?` "\n" .Inner -}}
+{{- $texto = replaceRE `\n([ \t]*\n)+` "\n\n" (trim $texto "\n") -}}
+<div class="poema" style="margin:28px 0 28px 1.5em; line-height:1.7;">
+{{- range $i, $estrofa := split $texto "\n\n" }}
+<p class="estrofa" style="margin:{{ if $i }}1.7em{{ else }}0{{ end }} 0 0 0;">
+{{- range split $estrofa "\n" }}
+<span class="verso" style="display:block; padding-left:2em; text-indent:-2em;">{{ strings.TrimRight " \t" . }}<br></span>
+{{- end }}
+</p>
+{{- end }}
+</div>
