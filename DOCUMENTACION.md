@@ -266,7 +266,9 @@ Hugo 0.147.0 introdujo cambios que rompieron la compatibilidad con el tema Blowf
 
 ## Reproductor de música (Spotify)
 
-Todas las páginas tienen un botón redondo con una nota musical en la esquina inferior izquierda. Al tocarlo se abre un reproductor de Spotify con la playlist «Jazz Para Estudiar» y empieza a sonar; al cerrarlo (con el botón o con Escape) se pausa. En pantallas de 1440 px o más, el botón muestra el texto «Música para leer».
+Todas las páginas tienen un botón redondo con una nota musical en la esquina inferior izquierda. Al tocarlo se abre un reproductor de Spotify con la playlist «Jazz Para Estudiar» y empieza a sonar; al cerrarlo (con el botón o con Escape) se pausa.
+
+Para que se note, el botón va en colores invertidos (blanco sobre el modo oscuro, oscuro sobre el claro) y, al entrar a cualquier página, muestra el texto «Música para leer» durante 6 segundos antes de quedar como círculo. En pantallas de 1480 px o más, el texto se queda siempre.
 
 - **Cambiar la playlist:** en Spotify, en la playlist, **Compartir → Copiar enlace**, y pegarlo en `playlist` dentro de `[musica]` en `config/_default/params.toml`. La playlist debe ser pública.
 - **Cambiar el texto del botón:** `etiqueta` en la misma sección.
