@@ -297,6 +297,7 @@ git submodule update --remote themes/blowfish
 | La trampa del colateral | `content/posts/trampa-del-colateral.md` | Archivo único con SVGs inline |
 | Santiago Ixmatlahuacan: diagnóstico municipal | `content/posts/ixmatlahuacan-radiografia/index.md` | Page bundle con 7 imágenes PNG |
 | No volveré a cantar (tres poemas de Paco Aguirre Beltrán) | `content/posts/no-volvere-a-cantar/index.md` | Page bundle con 1 foto y bloques `poema` |
+| Milei frente al espejo de 1994 | `content/posts/milei-frente-al-espejo-de-1994/index.md` | Page bundle con 2 gráficas PNG |
 
 ---
 
