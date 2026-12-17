@@ -1,0 +1,156 @@
+{{- /*
+  Reproductor de Spotify fijo en todas las páginas del blog.
+
+  - Se configura en config/_default/params.toml, sección [musica].
+  - No carga nada de Spotify hasta que el visitante toca el botón.
+  - Al abrirlo intenta empezar a sonar; si el navegador lo impide (Safari),
+    basta con tocar el botón de reproducir del propio reproductor.
+  - Al cerrarlo se pausa: la música nunca suena con el reproductor escondido.
+  - Para quitarlo: deja vacío `playlist` en params.toml o borra este archivo.
+*/ -}}
+{{- with site.Params.musica -}}
+{{- with .playlist -}}
+{{- $url := index (split . "?") 0 -}}
+{{- $etiqueta := site.Params.musica.etiqueta | default "Música para leer" -}}
+<style>
+  .musica{position:fixed;left:1.5rem;bottom:1.5rem;left:max(1.5rem,env(safe-area-inset-left));bottom:max(1.5rem,env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:.625rem}
+  .musica-boton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:3rem;min-width:3rem;padding:0 .875rem;border:0;border-radius:9999px;background:rgba(var(--color-neutral),.88);color:rgba(var(--color-neutral-700),1);font:inherit;font-size:.875rem;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .dark .musica-boton{background:rgba(var(--color-neutral-800),.88);color:rgba(var(--color-neutral),1)}
+  .musica-boton:hover{color:rgba(var(--color-primary-600),1)}
+  .dark .musica-boton:hover{color:rgba(var(--color-primary-400),1)}
+  .musica-boton:focus-visible{outline:2px solid rgba(var(--color-primary-500),1);outline-offset:2px}
+  .musica-boton svg{width:1.25rem;height:1.25rem;flex:none;fill:currentColor}
+  .musica-texto{display:none;margin-right:.25rem;white-space:nowrap}
+  @media (min-width:1440px){.musica-texto{display:inline}}
+  @media (hover:hover){.musica-boton:hover .musica-texto,.musica-boton:focus-visible .musica-texto{display:inline}}
+  .musica-icono-cerrar,.musica-boton[aria-expanded="true"] .musica-icono-nota{display:none}
+  .musica-boton[aria-expanded="true"] .musica-icono-cerrar{display:block}
+  .musica-panel{width:min(22rem,calc(100vw - 2rem));padding:.5rem;border-radius:1rem;background:rgba(var(--color-neutral),.96);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .dark .musica-panel{background:rgba(var(--color-neutral-800),.96)}
+  .musica-panel[hidden]{display:none}
+  .musica-marco{position:relative;isolation:isolate;min-height:152px;border-radius:12px;overflow:hidden;background:rgba(var(--color-neutral-200),1)}
+  .dark .musica-marco{background:rgba(var(--color-neutral-700),1)}
+  .musica-marco::before{content:"Cargando Spotify…";position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;font-size:.875rem;color:rgba(var(--color-neutral-600),1)}
+  .dark .musica-marco::before{color:rgba(var(--color-neutral-300),1)}
+  .musica[data-estado="error"] .musica-marco::before{content:"No se pudo cargar el reproductor. Prueba con el enlace de abajo."}
+  .musica-marco iframe{position:relative;z-index:1;display:block;width:100%;border:0;border-radius:12px}
+  .musica-enlace{display:block;padding:.5rem .375rem .125rem;font-size:.75rem;line-height:1.3;color:rgba(var(--color-neutral-600),1);text-decoration:underline;text-underline-offset:2px}
+  .dark .musica-enlace{color:rgba(var(--color-neutral-300),1)}
+  .musica-enlace:hover{color:rgba(var(--color-primary-600),1)}
+  .dark .musica-enlace:hover{color:rgba(var(--color-primary-400),1)}
+  @media (max-width:639px){
+    .musica{left:1rem;bottom:1rem;left:max(1rem,env(safe-area-inset-left));bottom:max(1rem,env(safe-area-inset-bottom))}
+  }
+</style>
+<div class="musica" id="musica" data-url="{{ $url }}" data-estado="cerrado">
+  <button
+    type="button"
+    class="musica-boton"
+    id="musica-boton"
+    aria-expanded="false"
+    aria-controls="musica-panel"
+    aria-label="Abrir el reproductor: {{ $etiqueta }}"
+    data-etiqueta="{{ $etiqueta }}">
+    <svg class="musica-icono-nota" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+    <svg class="musica-icono-cerrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    <span class="musica-texto">{{ $etiqueta }}</span>
+  </button>
+  <div class="musica-panel" id="musica-panel" role="region" aria-label="Reproductor de Spotify" hidden>
+    <div class="musica-marco"><div id="musica-spotify"></div></div>
+    <a class="musica-enlace" href="{{ $url }}" target="_blank" rel="noopener noreferrer">Abrir en Spotify para seguir escuchando&nbsp;↗</a>
+  </div>
+</div>
+<script>
+  (function () {
+    var caja = document.getElementById("musica");
+    if (!caja) return;
+    var boton = document.getElementById("musica-boton");
+    var panel = document.getElementById("musica-panel");
+    var texto = boton.querySelector(".musica-texto");
+    var etiqueta = boton.getAttribute("data-etiqueta");
+    var control = null;
+    var pedido = false;
+    var abierto = false;
+
+    function estado(valor) {
+      caja.setAttribute("data-estado", valor);
+    }
+
+    function crear(api) {
+      api.createController(
+        document.getElementById("musica-spotify"),
+        { url: caja.getAttribute("data-url"), width: "100%", height: 152 },
+        function (c) {
+          control = c;
+          c.addListener("ready", function () {
+            var marco = caja.querySelector("iframe");
+            if (marco && !marco.title) marco.title = "Reproductor de Spotify: " + etiqueta;
+            if (!abierto) return;
+            estado("listo");
+            c.play();
+          });
+          c.addListener("playback_update", function (ev) {
+            if (abierto && ev.data) estado(ev.data.isPaused === false ? "sonando" : "listo");
+          });
+        }
+      );
+    }
+
+    function cargar() {
+      if (pedido) return;
+      pedido = true;
+      estado("cargando");
+      var previo = window.onSpotifyIframeApiReady;
+      window.onSpotifyIframeApiReady = function (api) {
+        if (typeof previo === "function") previo(api);
+        crear(api);
+      };
+      var s = document.createElement("script");
+      s.src = "https://open.spotify.com/embed/iframe-api/v1";
+      s.async = true;
+      s.onerror = function () {
+        pedido = false;
+        s.remove();
+        estado("error");
+      };
+      document.body.appendChild(s);
+    }
+
+    function abrir() {
+      abierto = true;
+      panel.hidden = false;
+      boton.setAttribute("aria-expanded", "true");
+      boton.setAttribute("aria-label", "Cerrar el reproductor y pausar la música");
+      texto.textContent = "Cerrar";
+      if (control) {
+        estado("listo");
+        control.resume();
+      } else {
+        cargar();
+      }
+    }
+
+    function cerrar() {
+      abierto = false;
+      if (control) control.pause();
+      panel.hidden = true;
+      boton.setAttribute("aria-expanded", "false");
+      boton.setAttribute("aria-label", "Abrir el reproductor: " + etiqueta);
+      texto.textContent = etiqueta;
+      estado("cerrado");
+    }
+
+    boton.addEventListener("click", function () {
+      if (abierto) cerrar();
+      else abrir();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && abierto) {
+        cerrar();
+        boton.focus();
+      }
+    });
+  })();
+</script>
+{{- end -}}
+{{- end -}}

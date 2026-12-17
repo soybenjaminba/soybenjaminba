@@ -68,3 +68,10 @@ smartTOCHideUnfocusedChildren = true
   showBreadcrumbs = false
   showTableOfContents = false
   cardView = false
+
+[musica]
+  # Reproductor de Spotify fijo en todas las páginas (layouts/partials/extend-footer.html).
+  # Para cambiar la playlist: en Spotify, Compartir → Copiar enlace, y pegarlo aquí.
+  # Para quitar el reproductor: dejar playlist = "".
+  playlist = "https://open.spotify.com/playlist/5yCNumalobrFvvFHr9Sioi"
+  etiqueta = "Música para leer"

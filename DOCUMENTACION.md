@@ -65,6 +65,7 @@ soybenjaminba/
 │   │   ├── baseof.html
 │   │   └── single.html
 │   └── partials/
+│       ├── extend-footer.html  # Reproductor de Spotify (lo agrega; no es override)
 │       ├── head.html
 │       ├── schema.html
 │       ├── sharing-links.html
@@ -124,6 +125,10 @@ autoSwitchAppearance = true  # Detecta preferencia del sistema operativo
 
 [homepage]
   layout = "profile"         # Muestra foto y bio en la página principal
+
+[musica]                     # Reproductor de Spotify (ver sección propia)
+  playlist = "https://open.spotify.com/playlist/..."
+  etiqueta = "Música para leer"
 ```
 
 ### `config/_default/markup.toml`
@@ -256,6 +261,26 @@ Hugo 0.147.0 introdujo cambios que rompieron la compatibilidad con el tema Blowf
 | `layouts/partials/vendor.html` | `hugo.Data.repoColors` → `site.Data.repoColors` |
 
 > Si en el futuro actualizas Blowfish y el sitio deja de construirse, revisa primero estos archivos.
+
+---
+
+## Reproductor de música (Spotify)
+
+Todas las páginas tienen un botón redondo con una nota musical en la esquina inferior izquierda. Al tocarlo se abre un reproductor de Spotify con la playlist «Jazz Para Estudiar» y empieza a sonar; al cerrarlo (con el botón o con Escape) se pausa. En pantallas de 1440 px o más, el botón muestra el texto «Música para leer».
+
+- **Cambiar la playlist:** en Spotify, en la playlist, **Compartir → Copiar enlace**, y pegarlo en `playlist` dentro de `[musica]` en `config/_default/params.toml`. La playlist debe ser pública.
+- **Cambiar el texto del botón:** `etiqueta` en la misma sección.
+- **Quitar el reproductor:** dejar `playlist = ""`.
+- **El código:** `layouts/partials/extend-footer.html` (el tema lo incluye solo en todas las páginas).
+
+Límites que no dependen del blog:
+
+- **No suena solo al entrar.** Los navegadores bloquean el audio que empieza sin que el visitante toque algo.
+- **Avances de 30 segundos.** Quien no tiene sesión iniciada en Spotify en ese navegador (lo normal en el teléfono) oye avances; el enlace «Abrir en Spotify» del reproductor lleva a la app.
+- **Se corta al cambiar de página**, porque cada página carga de nuevo.
+- **Safari** puede no arrancar la música con el primer toque; ahí hay que tocar ▶ dentro del reproductor.
+
+Privacidad: el blog no carga nada de Spotify hasta que el visitante toca el botón.
 
 ---
 
