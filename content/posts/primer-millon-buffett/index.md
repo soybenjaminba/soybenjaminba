@@ -13,6 +13,8 @@ Ella se espantó. Él se rio. El 1 de enero de 1962 tenía 31 años, y él y su 
 
 Casi siempre se cuenta igual: compró buenas acciones y tuvo paciencia. Hice la cuenta con sus propias cartas y así no alcanza. El millón salió de tres renglones, y el más grande es el que menos se cuenta.
 
+**¿Prefieres verlo?** También lo cuento en [un video de 23 minutos](https://www.youtube.com/watch?v=RVhjCw8dTs0).
+
 **En corto**
 
 - **Su trabajo puso el 1%.** De los chicles a las máquinas de pinball, a los 20 años había juntado 9,800 dólares. Fue la semilla.
