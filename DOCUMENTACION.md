@@ -326,6 +326,7 @@ git submodule update --remote themes/blowfish
 | No volveré a cantar (tres poemas de Paco Aguirre Beltrán) | `content/posts/no-volvere-a-cantar/index.md` | Page bundle con 1 foto y bloques `poema` |
 | Milei frente al espejo de 1994 | `content/posts/milei-frente-al-espejo-de-1994/index.md` | Page bundle con 2 gráficas PNG |
 | Viva y Volaris: el tope está en la mediana | `content/posts/viva-volaris/index.md` | Page bundle con 3 gráficas PNG |
+| ¿De dónde salió el primer millón de Buffett? | `content/posts/primer-millon-buffett/index.md` | Page bundle con 3 gráficas PNG y 5 dibujos JPG |
 
 ---
 
